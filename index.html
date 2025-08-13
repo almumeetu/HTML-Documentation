@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Briknova Theme Documentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts & Remixicon -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700,500,400|Roboto:400,500&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1b7f6e;
+            --accent: #ff5a3c;
+            --bg: #f4f6fa;
+            --nav-bg: #f7fafb;
+            --heading: #163d32;
+            --border: #e6e9ee;
+            --shadow: 0 8px 32px 0 rgba(36, 83, 85, 0.08);
+            --radius: 15px;
+            --nav-width: 245px;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: #222;
+            font-family: 'Roboto', Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        body {
+            min-height: 100vh;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .doc-flex {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+            min-width: 0;
+        }
+
+        .doc-nav {
+            width: var(--nav-width);
+            min-width: var(--nav-width);
+            background: var(--nav-bg);
+            border-right: 2px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding-top: 38px;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 2px 0 14px #1b7f6e0a;
+            max-width: 325px;
+            width: 100%;
+        }
+
+        .doc-brand {
+            width: 100%;
+            padding-left: 32px;
+            margin-bottom: 42px;
+        }
+
+        .doc-brand h1 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 1.5em;
+            color: var(--primary);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            margin: 0 0 7px 0;
+        }
+
+        .doc-badges {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .doc-badge {
+            background: var(--accent);
+            color: #fff;
+            border-radius: 21px;
+            font-size: 0.92em;
+            padding: 2.5px 13px 2.5px 11px;
+            font-family: 'Montserrat', Arial, sans-serif;
+            letter-spacing: 0.01em;
+            font-weight: 600;
+            box-shadow: 0 2px 6px #d2cfcf21;
+        }
+
+        .doc-version {
+            color: #1b7f6e99;
+            font-size: 0.96em;
+            margin-top: 2px;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-tabs-vert {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 2px;
+        }
+
+        .tab-link {
+            width: 100%;
+            text-align: left;
+            padding: 14px 0 14px 38px;
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 1.05em;
+            font-weight: 600;
+            color: var(--primary);
+            background: none;
+            border: none;
+            cursor: pointer;
+            outline: none;
+            transition: background 0.17s, color 0.17s, border 0.2s;
+            border-left: 4px solid transparent;
+            letter-spacing: 0.01em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: 0 22px 22px 0;
+            margin-right: 12px;
+            position: relative;
+            user-select: none;
+        }
+
+        .tab-link.active,
+        .tab-link:focus {
+            background: #fff;
+            color: var(--accent);
+            border-left: 4px solid var(--accent);
+            font-weight: 800;
+            z-index: 2;
+            box-shadow: 1px 2px 12px #1b7f6e0a;
+        }
+
+        .tab-link i {
+            font-size: 1.22em;
+            color: var(--accent);
+        }
+
+        .doc-content {
+            flex: 1;
+            min-width: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow-x: auto;
+            overflow-y: auto;
+            background: #fff;
+        }
+
+        .tab-content {
+            display: none;
+            width: 100%;
+            min-width: 0;
+            padding: 60px 6vw 36px 6vw;
+            animation: tabfade .2s;
+            min-height: 100vh;
+            box-sizing: border-box;
+            overflow-x: auto;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes tabfade {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        h2 {
+            color: var(--primary);
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 1.55em;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            letter-spacing: 0.02em;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 1.19em;
+            color: var(--heading);
+            margin-top: 35px;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+
+        ul,
+        ol {
+            margin-left: 1.3em;
+        }
+
+        code,
+        pre {
+            background: #f8fafd;
+            border-radius: 5px;
+        }
+
+        pre {
+            padding: 13px 17px;
+            border: 1px solid #e7e7e7;
+            overflow-x: auto;
+        }
+
+        .file-tree {
+            font-family: monospace;
+            background: #f8fafd;
+            border: 1px solid var(--border);
+            padding: 17px;
+            border-radius: 7px;
+            color: #347d54;
+            margin-bottom: 20px;
+            font-size: 1.04em;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .alert,
+        .support,
+        .tip {
+            padding: 13px 20px;
+            border-radius: 6px;
+            margin: 18px 0;
+            font-size: 1em;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .alert {
+            background: #fff7e6;
+            color: #b05d19;
+            border-left: 5px solid var(--accent);
+        }
+
+        .tip {
+            background: #f3fbf7;
+            color: #258f5d;
+            border-left: 5px solid #23c17c;
+        }
+
+        .support {
+            background: #eafaf3;
+            color: #10634c;
+            border-left: 5px solid #38e2b4;
+            flex-direction: column;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 6px;
+            padding: 9px 24px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.17s;
+            margin-top: 20px;
+            font-family: 'Montserrat', Arial, sans-serif;
+            letter-spacing: 0.01em;
+            font-size: 1.1em;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+        }
+
+        .credits-list li {
+            margin-bottom: 7px;
+        }
+
+        .credits-list i {
+            color: var(--accent);
+            margin-right: 5px;
+        }
+
+        footer {
+            text-align: center;
+            color: #aaa;
+            margin-top: 30px;
+            font-size: 0.97em;
+            padding-bottom: 15px;
+            letter-spacing: 0.01em;
+        }
+
+        @media (max-width: 900px) {
+            .doc-flex {
+                flex-direction: column;
+            }
+
+            .doc-nav {
+                width: 100vw;
+                min-width: 0;
+                border-right: none;
+                border-bottom: 2px solid var(--border);
+                flex-direction: row;
+                padding: 0;
+            }
+
+            .doc-brand {
+                display: none;
+            }
+
+            .nav-tabs-vert {
+                flex-direction: row;
+                width: 100vw;
+                gap: 0;
+            }
+
+            .tab-link,
+            .tab-link.active {
+                padding: 15px 10px 15px 16px;
+                border-radius: 0;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+
+            .tab-link.active,
+            .tab-link:focus {
+                border-bottom: 3px solid var(--accent);
+                border-left: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .tab-content {
+                padding: 25px 4vw 18px 4vw;
+                min-height: 300px;
+            }
+
+            .tab-link {
+                font-size: 0.97em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-flex">
+        <nav class="doc-nav">
+            <div class="doc-brand">
+                <h1><i class="ri-building-4-fill"></i> Briknova</h1>
+                <div class="doc-badges">
+                    <span class="doc-badge">HTML5</span>
+                    <span class="doc-badge">SASS</span>
+                    <span class="doc-badge">Bootstrap 5</span>
+                </div>
+                <div class="doc-version">v1.0.0 &nbsp;&bull;&nbsp; 2025</div>
+            </div>
+            <div class="nav-tabs-vert" role="tablist">
+                <button class="tab-link active" onclick="openTab(event, 'tab-intro')" role="tab"><i
+                        class="ri-information-line"></i>Intro</button>
+                <button class="tab-link" onclick="openTab(event, 'tab-structure')" role="tab"><i
+                        class="ri-folder-3-line"></i>Structure</button>
+                <button class="tab-link" onclick="openTab(event, 'tab-install')" role="tab"><i
+                        class="ri-download-2-line"></i>Install</button>
+                <button class="tab-link" onclick="openTab(event, 'tab-sass')" role="tab"><i
+                        class="ri-braces-line"></i>SASS</button>
+                <button class="tab-link" onclick="openTab(event, 'tab-custom')" role="tab"><i
+                        class="ri-tools-line"></i>Customize</button>
+                <button class="tab-link" onclick="openTab(event, 'tab-support')" role="tab"><i
+                        class="ri-customer-service-2-line"></i>Support</button>
+                <button class="tab-link" onclick="openTab(event, 'tab-credits')" role="tab"><i
+                        class="ri-star-smile-line"></i>Credits</button>
+            </div>
+        </nav>
+        <main class="doc-content">
+            <!-- Intro -->
+            <div id="tab-intro" class="tab-content active">
+                <h2>Welcome & Overview</h2>
+                <p>
+                    <b>Thank you for choosing <span style="color:var(--accent)">Briknova</span>!</b><br>
+                    This documentation will guide you through setup, customization, and best practices for a
+                    professional and smooth experience.
+                </p>
+                <div class="tip"><i class="ri-lightbulb-flash-line" style="margin-right:10px"></i>
+                    <div>
+                        <b>Modern Features:</b>
+                        <ul>
+                            <li>Responsive, retina-ready, and optimized for all devices</li>
+                            <li>Built with SASS, Bootstrap 5, and modular code</li>
+                            <li>Clean, commented markup for easy editing and extension</li>
+                            <li>Includes premium plugins and components</li>
+                        </ul>
+                    </div>
+                </div>
+                <p>
+                    <b>Quick Help?</b> Use the <a href="#" onclick="openTabById('tab-support')">Support</a> tab.
+                </p>
+            </div>
+            <!-- Structure -->
+            <div id="tab-structure" class="tab-content">
+                <h2>Folder Structure</h2>
+                <div class="file-tree">
+                    html/
+                    ├── assets/
+                    │ ├── css/
+                    │ ├── fonts/
+                    │ ├── img/
+                    │ ├── js/
+                    │ └── scss/
+                    │ ├── components/
+                    │ ├── pages/
+                    │ ├── utils/
+                    │ ├── main.css
+                    │ ├── main.css.map
+                    │ └── main.scss
+                    ├── 404.html
+                    ├── about-us.html
+                    ├── assets.zip
+                    ├── awards.html
+                    ├── blog-details.html
+                    ├── blog.html
+                    ├── career-details.html
+                    ├── careers.html
+                    ├── contact-us.html
+                    ├── faq.html
+                    ├── index-2.html
+                    ├── index.html
+                    ├── project-details.html
+                    ├── projects.html
+                    ├── service-details.html
+                    ├── services.html
+                    ├── team-details.html
+                    ├── team.html
+                    └── testimonial.html
+                </div>
+                <ul>
+                    <li>Edit <code>assets/scss/</code> for all style customizations.</li>
+                    <li>All HTML files are at root for each section/page. Images live in <code>assets/img/</code>.</li>
+                    <li>JS is modular, with vendor scripts separated in <code>assets/js/</code>.</li>
+                </ul>
+            </div>
+            <!-- Install -->
+            <div id="tab-install" class="tab-content">
+                <h2>Installation & Getting Started</h2>
+                <ol>
+                    <li>Unzip the downloaded package from ThemeForest.</li>
+                    <li>Upload the template files to your web server (FTP/hosting panel).</li>
+                    <li>
+                        <b>For SASS editing:</b> Install <b>Node.js</b> and <b>SASS</b> globally (<a
+                            href="https://sass-lang.com/install" target="_blank">guide</a>).
+                        <pre>npm install -g sass</pre>
+                    </li>
+                    <li>
+                        Or use <b>Live Sass Compiler</b> VS Code extension.<br>
+                        <span style="color:#1b7f6e">1. Open <code>main.scss</code> in VS Code.<br>
+                            2. Click "Watch Sass" on the status bar.<br>
+                            3. Your <b>main.css</b> will auto-update on every save.</span>
+                    </li>
+                    <li>
+                        Compile SASS to CSS (CLI example):<br>
+                        <pre>sass assets/scss/main.scss assets/css/main.css --style=compressed</pre>
+                    </li>
+                    <li>Open <code>index.html</code> in your browser and enjoy your premium template!</li>
+                </ol>
+                <div class="alert"><i class="ri-alert-line" style="margin-right:10px"></i>
+                    Never edit <b>assets/css/main.css</b> directly. Always use SASS and recompile.
+                </div>
+            </div>
+            <!-- SASS -->
+            <div id="tab-sass" class="tab-content">
+                <h2>SASS Workflow & Structure</h2>
+                <ul>
+                    <li><b>main.scss</b> - Entry file, imports all partials.</li>
+                    <li><b>components/</b>, <b>pages/</b>, <b>utils/</b> - UI, page, and utility partials for better
+                        organization.</li>
+                    <li>Compile with <code>sass assets/scss/main.scss assets/css/main.css</code> or using Live Sass.
+                    </li>
+                </ul>
+                <pre>
+@import 'utils/variables';
+@import 'utils/mixins';
+@import 'utils/functions';
+@import 'utils/reset';
+@import 'utils/helpers';
+@import 'utils/breakpoints';
+
+// Components
+@import 'components/navbar';
+@import 'components/footer';
+@import 'components/buttons';
+// ...more
+
+// Pages
+@import 'pages/home';
+@import 'pages/about';
+// ...more
+        </pre>
+                <div class="tip"><i class="ri-checkbox-circle-line" style="margin-right:8px"></i>
+                    <b>All color, typography, spacing and responsive variables are in
+                        <code>utils/root.scss</code>.</b><br>
+                </div>
+                <h3>Example: <code>utils/root.scss</code></h3>
+                <pre>
+                    $primary: #1b7f6e;
+                    $accent: #ff5a3c;
+                    $dark: #222;
+                    $light: #f7fafb;
+
+                    // Typography
+                    $font-main: 'Roboto', Arial, sans-serif;
+                    $font-heading: 'Montserrat', Arial, sans-serif;
+                    $font-size-base: 16px;
+                    $font-size-lg: 20px;
+
+                    // Spacing
+                    $gutter: 32px;
+                    $section-padding: 70px;
+
+                    // Breakpoints
+                    $breakpoint-lg: 1200px;
+                    $breakpoint-md: 992px;
+                    $breakpoint-sm: 768px;
+                    $breakpoint-xs: 575px;
+        </pre>
+                <h3>How to Change Color or Font Globally?</h3>
+                <ol>
+                    <li>Open <code>assets/scss/utils/root.scss</code>.</li>
+                    <li>Change <code>$primary</code>, <code>$accent</code>, <code>$font-main</code> etc.</li>
+                    <li>Save the file. Live Sass Compiler will auto-update <code>main.css</code>.</li>
+                    <li>Done! All template colors and fonts update everywhere.</li>
+                </ol>
+            </div>
+            <!-- Customize -->
+            <div id="tab-custom" class="tab-content">
+                <h2>Customization Guide</h2>
+                <ol>
+                    <li>
+                        <b>Colors & Typography:</b> Change root values in <code>utils/_variables.scss</code>:
+                        <pre>$primary: #1b7f6e;<br>$accent: #ff5a3c;<br>$font-main: 'Roboto', Arial, sans-serif;</pre>
+                        <span style="color: #258f5d;">Change these values to instantly update brand color, accent or
+                            font for the whole template.</span>
+                    </li>
+                    <li>
+                        <b>Components:</b> Add or style new UI parts in <code>components/</code> directory.
+                    </li>
+                    <li>
+                        <b>Pages:</b> Use <code>pages/</code> for page-specific styles (e.g. <code>_home.scss</code> for
+                        homepage).
+                    </li>
+                    <li>
+                        <b>Content:</b> Edit HTML in pages like <code>about-us.html</code>, <code>blog.html</code> etc.
+                    </li>
+                    <li>
+                        <b>Images:</b> Replace or add to <code>assets/img/</code>.
+                    </li>
+                </ol>
+                <div class="tip"><i class="ri-refresh-line" style="margin-right:8px"></i>
+                    Always recompile SASS (or let Live Sass auto-compile) after making changes.
+                </div>
+            </div>
+            <!-- Support -->
+            <div id="tab-support" class="tab-content">
+                <h2>Support & Contact</h2>
+                <div class="support">
+                    <b><i class="ri-customer-service-2-fill"></i> Need help?</b>
+                    <p>
+                        For template support, please contact on ThemeForest or email:<br>
+                        <a href="mailto:support@yourcompany.com">support@yourcompany.com</a>
+                    </p>
+                    <p>
+                        <b>Response:</b> Within 1 business day (Mon-Fri)<br>
+                        <b>We cover:</b> Bug fixes, setup help, and minor guidance.
+                    </p>
+                </div>
+                <div class="alert"><i class="ri-error-warning-line" style="margin-right:10px"></i>
+                    Please read all documentation tabs before contacting support!
+                </div>
+            </div>
+            <!-- Credits -->
+            <div id="tab-credits" class="tab-content">
+                <h2>Credits & Resources</h2>
+                <ul class="credits-list">
+                    <li><i class="ri-bootstrap-line"></i>Bootstrap - <a
+                            href="https://getbootstrap.com/">getbootstrap.com</a></li>
+                    <li><i class="ri-remixicon-line"></i>Remixicon - <a href="https://remixicon.com/">remixicon.com</a>
+                    </li>
+                    <li><i class="ri-swiper-line"></i>Swiper.js - <a href="https://swiperjs.com/">swiperjs.com</a></li>
+                    <li><i class="ri-select-box-line"></i>Select2 - <a href="https://select2.org/">select2.org</a></li>
+                    <li><i class="ri-image-line"></i>Images - <a href="https://unsplash.com/">unsplash.com</a> & <a
+                            href="https://pexels.com/">pexels.com</a></li>
+                </ul>
+            </div>
+            <footer>
+                &copy; 2025 <b>NoboTheme</b>. All rights reserved.<br>
+                Designed for ThemeForest Premium Buyers.
+            </footer>
+        </main>
+    </div>
+    <script>
+        function openTab(evt, tabId) {
+            var i, tabcontent = document.getElementsByClassName("tab-content"),
+                tablinks = document.getElementsByClassName("tab-link");
+            for (i = 0; i < tabcontent.length; i++) tabcontent[i].classList.remove("active");
+            for (i = 0; i < tablinks.length; i++) tablinks[i].classList.remove("active");
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+        function openTabById(tabId) {
+            var tablinks = document.getElementsByClassName('tab-link');
+            for (var i = 0; i < tablinks.length; i++) {
+                if (tablinks[i].getAttribute('onclick').includes(tabId)) {
+                    tablinks[i].click(); return;
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
