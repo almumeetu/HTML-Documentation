@@ -5,6 +5,10 @@
     <meta charset="UTF-8">
     <title>Briknova Theme Documentation</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Place favicon.ico in the root directory -->
+    <link rel="icon" type="image/png" href="img/favicon.png">
+
     <!-- Google Fonts & Remixicon -->
     <link href="https://fonts.googleapis.com/css?family=Montserrat:700,500,400|Roboto:400,500&display=swap"
         rel="stylesheet">
@@ -88,11 +92,11 @@
         }
 
         .doc-badge {
-            background: var(--accent);
+            background: #002366;
             color: #fff;
-            border-radius: 21px;
-            font-size: 0.92em;
-            padding: 2.5px 13px 2.5px 11px;
+            border-radius: 4px;
+            font-size: 14px;
+            padding: 5px 13px 5px 13px;
             font-family: 'Montserrat', Arial, sans-serif;
             letter-spacing: 0.01em;
             font-weight: 600;
@@ -377,9 +381,13 @@
                 <div class="doc-version">v1.0.0 &nbsp;&bull;&nbsp; 2025</div>
             </div>
             <div class="nav-tabs-vert" role="tablist">
-                <a class="tab-link active" href="#intro" role="tab"><i class="ri-information-line"></i>Intro</a>
+                <a class="tab-link" href="#intro" role="tab"><i class="ri-information-line"></i>Intro</a>
                 <a class="tab-link" href="#install" role="tab"><i class="ri-download-2-line"></i>Install</a>
                 <a class="tab-link" href="#sass" role="tab"><i class="ri-braces-line"></i>SASS & Customization</a>
+                <a class="tab-link" href="#license" role="tab"><i class="ri-shield-check-line"></i>License</a>
+                <a class="tab-link" href="#faq" role="tab"><i class="ri-question-line"></i>Troubleshooting</a>
+                <a class="tab-link" href="#custom-examples" role="tab"><i class="ri-brush-line"></i>Customization</a>
+                <a class="tab-link" href="#performance" role="tab"><i class="ri-bar-chart-2-line"></i>performance</a>
                 <a class="tab-link" href="#support" role="tab"><i class="ri-customer-service-2-line"></i>Support</a>
                 <a class="tab-link" href="#credits" role="tab"><i class="ri-star-smile-line"></i>Credits</a>
             </div>
@@ -681,6 +689,122 @@ $line-height: (
                     </li>
                 </ol>
             </section>
+            <section id="license" class="section" style="line-height:1.7; gap: 0;">
+                <h2 style="margin-bottom:20px;">License & Usage</h2>
+                <div class="tip" style="margin-bottom:18px; line-height:1.6;">
+                    <i class="ri-shield-check-line" style="margin-right:10px"></i>
+                    <div>
+                        <b>ThemeForest Standard License:</b> Your purchase includes a <b>single end product</b> for yourself or a client. If you want to use this template for multiple projects, you must purchase an additional license for each.
+                    </div>
+                </div>
+                <ul style="margin-bottom:20px; line-height:1.7;">
+                    <li><b>Allowed:</b> Use for 1 website (personal or client), customize any code, use for commercial projects.</li>
+                    <li><b>Not Allowed:</b> Resell, redistribute, or share the template as-is or modified. Free or paid distribution is strictly prohibited.</li>
+                </ul>
+                <h3 style="margin-bottom:8px; color:var(--primary);">Third-Party Plugins & Images</h3>
+                <ul style="line-height:1.7;">
+                    <li>
+                        <b>Plugins:</b> All JS/CSS libraries (e.g. Swiper, Select2, Bootstrap, Remixicon) are open-source and included under their respective licenses for use <b>within this template only</b>.
+                    </li>
+                    <li>
+                        <b>Images:</b> Images from <a href="https://unsplash.com/">Unsplash</a> and <a href="https://pexels.com/">Pexels</a> are free for personal/commercial use but <b>should be replaced</b> for your own project. Stock images are for demo only.
+                    </li>
+                    <li>
+                        <b>Fonts:</b> Google Fonts are used under the <a href="https://fonts.google.com/about">Open Font License</a>.
+                    </li>
+                </ul>
+                <div class="alert" style="margin-top:18px; line-height:1.6;">
+                    <i class="ri-error-warning-line" style="margin-right:10px"></i>
+                    Always replace demo images with your own licensed images for production.
+                </div>
+            </section>
+
+            <section id="faq" class="section" style="line-height:1.7; gap: 0;">
+                <h2 style="margin-bottom:20px;">Known Issues & Troubleshooting</h2>
+                <ul style="margin-bottom:20px; line-height:1.7;">
+                    <li><b>SCSS Not Compiling:</b> Ensure you have installed Node.js and SASS globally, or use the VS Code Live Sass Compiler extension.</li>
+                    <li><b>Fonts Not Displaying:</b> Check your internet connection for Google Fonts or download fonts locally if using offline.</li>
+                    <li><b>Broken Layout on Mobile:</b> Make sure you haven't removed any Bootstrap responsive classes or meta viewport tag.</li>
+                    <li><b>JS Effects Not Working:</b> Confirm all JS files are properly linked and there are no console errors in your browser's DevTools.</li>
+                    <li><b>Image Paths Broken:</b> All paths are relative to the HTML file. Double-check your folder structure and image paths.</li>
+                </ul>
+                <div class="alert" style="line-height:1.6;">
+                    <i class="ri-error-warning-line" style="margin-right:10px"></i>
+                    Still facing issues? Contact <a href="mailto:support@nobothemes.com">support@nobothemes.com</a> with your purchase code and a screenshot.
+                </div>
+            </section>
+
+            <section id="custom-examples" class="section" style="line-height:1.7; gap: 0;">
+                <h2 style="margin-bottom:20px;">Customization Examples</h2>
+
+                <h3 style="color:var(--primary); margin-bottom:12px;">Change Primary Color (SCSS Variable)</h3>
+                <ol style="margin-bottom:18px; line-height:1.7;">
+                    <li>Open <code>assets/scss/utils/colors.scss</code>.</li>
+                    <li>Find and update the <b>primary</b> color variable like this:<br>
+                        <pre style="background:#f8fafd; padding:10px 12px; border-radius:5px; border:1px solid #e7e7e7; margin:10px 0;">
+$st-theme-primary: #ff5a3c; // Old
+$st-theme-primary: #1b7f6e; // New (your brand color)
+                        </pre>
+                    </li>
+                    <li>Save the file and recompile SCSS. All elements using the primary color will update.</li>
+                </ol>
+
+                <h3 style="color:var(--primary); margin-bottom:12px;">Add a New Section to Home</h3>
+                <ol style="margin-bottom:18px; line-height:1.7;">
+                    <li>Copy a section block from <code>index.html</code> (e.g. <code>&lt;section class="features"&gt;...&lt;/section&gt;</code>).</li>
+                    <li>Edit the content and classes as needed.</li>
+                    <li>Add custom styles in <code>assets/scss/pages/_home.scss</code>:</li>
+                </ol>
+                <pre style="background:#f8fafd; padding:10px 12px; border-radius:5px; border:1px solid #e7e7e7; margin-bottom:18px;">
+.my-custom-section {
+    background: #f9fafc;
+    padding: 70px 0;
+    text-align: center;
+}
+.my-custom-section h2 {
+    color: $st-theme-primary;
+}
+                </pre>
+
+                <h3 style="color:var(--primary); margin-bottom:12px;">How to Use Variables & Breakpoints (SCSS Example)</h3>
+                <ol style="margin-bottom:18px; line-height:1.7;">
+                    <li>Use SCSS variables for colors, spacing, font-size, etc. Example:</li>
+                </ol>
+                <pre style="background:#f8fafd; padding:10px 12px; border-radius:5px; border:1px solid #e7e7e7; margin-bottom:18px;">
+.form-heading {
+    h4 {
+        color: var(--st-theme-secondary);
+    }
+}
+
+// Responsive breakpoints example (using SCSS variables, e.g. $md, $sm, $xs):
+.form-heading.pb-24 {
+    @media #{$md}, #{$sm}, #{$xs} {
+        padding-bottom: 12px;
+    }
+}
+                </pre>
+                <ol style="margin-bottom:0; line-height:1.7;">
+                    <li>Save and recompile SCSS. This is the ThemeForest standard way: variables for all color/spacing, and breakpoints for responsive tweaks.</li>
+                </ol>
+            </section>
+
+            <section id="performance" class="section" style="line-height:1.7; gap: 0;">
+                <h2 style="margin-bottom:20px;">Performance Tips</h2>
+                <ul style="line-height:1.7;">
+                    <li><b>Image Optimization:</b> Compress images using <a href="https://tinypng.com/">TinyPNG</a> or <a href="https://squoosh.app/">Squoosh</a> before uploading. Use WebP for best results.</li>
+                    <li><b>Minify CSS/JS:</b> The template comes with minified CSS and JS. For custom edits, always minify your files before deploying.</li>
+                    <li><b>Lazy Load Images:</b> Use <code>loading="lazy"</code> on <code>&lt;img&gt;</code> tags for below-the-fold images.</li>
+                    <li><b>Reduce Unused CSS/JS:</b> Remove unused plugins and CSS from your final build for faster load times.</li>
+                    <li><b>Test with Lighthouse:</b> Use Chrome DevTools ➔ Lighthouse to check performance, accessibility, and SEO. Aim for 90+ scores.</li>
+                    <li><b>Use CDN for Libraries:</b> Load jQuery, Bootstrap, and icons from CDN for faster delivery (<code>jsdelivr</code>, <code>cdnjs</code>).</li>
+                    <li><b>Enable GZIP/Brotli:</b> Ensure your server enables compression for assets.</li>
+                </ul>
+                <div class="tip" style="background:#f3fbf7; border-left:5px solid #23c17c; color:#258f5d; line-height:1.7;">
+                    <i class="ri-bar-chart-2-line" style="margin-right:8px"></i>
+                    <b>Pro Tip:</b> For best performance, use a fast host and always test your live site on <a href="https://pagespeed.web.dev/" target="_blank">PageSpeed Insights</a>.
+                </div>
+            </section>
             <section id="support" class="section">
                 <h2>Support & Contact</h2>
                 <div class="support">
@@ -722,23 +846,25 @@ $line-height: (
         document.addEventListener("DOMContentLoaded", function () {
             const navLinks = document.querySelectorAll('.tab-link');
             const sections = Array.from(document.querySelectorAll('.section'));
-
+            let ticking = false;
             function onScroll() {
-                let scrollPos = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop;
-                let offset = 100; // adjust based on your header/nav height
-                let currentId = sections[0].id;
-
-                for (let section of sections) {
-                    if (section.offsetTop - offset <= scrollPos) {
-                        currentId = section.id;
+                if (ticking) return;
+                window.requestAnimationFrame(() => {
+                    let scrollPos = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop;
+                    let offset = 100;
+                    let currentId = sections[0].id;
+                    for (let section of sections) {
+                        if (section.offsetTop - offset <= scrollPos) {
+                            currentId = section.id;
+                        }
                     }
-                }
-
-                navLinks.forEach(link => {
-                    link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+                    });
+                    ticking = false;
                 });
+                ticking = true;
             }
-
             // Click: smooth scroll and update nav
             navLinks.forEach(link => {
                 link.addEventListener('click', function (e) {
@@ -751,7 +877,6 @@ $line-height: (
                     }
                 });
             });
-
             window.addEventListener('scroll', onScroll);
             onScroll();
         });
