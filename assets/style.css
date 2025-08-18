@@ -1,0 +1,352 @@
+:root {
+    --primary: #002366;
+    --accent: #ff5a3c;
+    --bg: #f4f6fa;
+    --nav-bg: #f7fafb;
+    --heading: #ff5a3c;
+    --border: #e6e9ee;
+    --shadow: 0 8px 32px 0 rgba(36, 83, 85, 0.08);
+    --radius: 15px;
+    --nav-width: 245px;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: #222;
+    font-family: 'Roboto', Arial, sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    height: 100vh;
+    margin: 0;
+}
+
+.doc-flex {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    min-width: 0;
+}
+
+.doc-nav {
+    width: var(--nav-width);
+    min-width: var(--nav-width);
+    background: var(--nav-bg);
+    border-right: 2px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 38px;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 2px 0 14px #0023660a;
+    max-width: 325px;
+    width: 100%;
+}
+
+.doc-brand {
+    width: 100%;
+    padding-left: 32px;
+    margin-bottom: 42px;
+}
+
+.doc-brand h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 1.5em;
+    color: var(--primary);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin: 0 0 7px 0;
+}
+
+.doc-badges {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+.doc-badge {
+    background: #002366;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 14px;
+    padding: 5px 13px 5px 13px;
+    font-family: 'Montserrat', Arial, sans-serif;
+    letter-spacing: 0.01em;
+    font-weight: 600;
+    box-shadow: 0 2px 6px #d2cfcf21;
+}
+
+.doc-version {
+    color: #00236699;
+    font-size: 0.96em;
+    margin-top: 2px;
+    letter-spacing: 0.02em;
+}
+
+.nav-tabs-vert {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 2px;
+}
+
+.tab-link {
+    width: 100%;
+    text-align: left;
+    padding: 14px 0 14px 38px;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 1.05em;
+    font-weight: 600;
+    color: var(--primary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    transition: background 0.17s, color 0.17s, border 0.2s;
+    border-left: 4px solid transparent;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 0 22px 22px 0;
+    margin-right: 12px;
+    position: relative;
+    user-select: none;
+    text-decoration: none;
+}
+
+.tab-link.active,
+.tab-link:focus {
+    background: #fff;
+    color: var(--accent);
+    border-left: 4px solid var(--accent);
+    font-weight: 800;
+    z-index: 2;
+    box-shadow: 1px 2px 12px #0023660a;
+}
+
+
+.tab-link i {
+    font-size: 1.22em;
+    color: var(--accent);
+}
+
+.doc-content {
+    flex: 1;
+    min-width: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow-x: auto;
+    overflow-y: auto;
+    background: #fff;
+    position: relative;
+}
+
+section.section {
+    width: 100%;
+    min-width: 0;
+    padding: 60px 6vw 36px 6vw;
+    animation: tabfade .2s;
+    box-sizing: border-box;
+    overflow-x: auto;
+    scroll-margin-top: 38px;
+}
+
+@keyframes tabfade {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+h2 {
+    color: var(--primary);
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 1.55em;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    letter-spacing: 0.02em;
+    font-weight: 700;
+}
+
+h3 {
+    font-size: 1.19em;
+    color: var(--heading);
+    margin-top: 35px;
+    margin-bottom: 10px;
+    font-family: 'Montserrat', Arial, sans-serif;
+}
+
+ul,
+ol {
+    margin-left: 1.3em;
+}
+
+code,
+pre {
+    background: #f8fafd;
+    border-radius: 5px;
+}
+
+pre {
+    padding: 13px 17px;
+    border: 1px solid #e7e7e7;
+    overflow-x: auto;
+}
+
+.file-tree {
+    font-family: monospace;
+    background: #f8fafd;
+    border: 1px solid var(--border);
+    padding: 17px;
+    border-radius: 7px;
+    color: #347d54;
+    margin-bottom: 20px;
+    font-size: 1.04em;
+    white-space: pre;
+    overflow-x: auto;
+}
+
+.alert,
+.support,
+.tip {
+    padding: 13px 20px;
+    border-radius: 6px;
+    margin: 18px 0;
+    font-size: 1em;
+    display: flex;
+    align-items: flex-start;
+}
+
+.alert {
+    background: #fff7e6;
+    color: #b05d19;
+    border-left: 5px solid var(--accent);
+}
+
+.tip {
+    background: #ff593c07;
+    color: #15251d;
+    border-left: 5px solid #FF5A3C;
+}
+
+.support {
+    background: #ff593c07;
+    color: #15251d;
+    border-left: 5px solid #FF5A3C;
+    flex-direction: column;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 6px;
+    padding: 9px 24px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.17s;
+    margin-top: 20px;
+    font-family: 'Montserrat', Arial, sans-serif;
+    letter-spacing: 0.01em;
+    font-size: 1.1em;
+}
+
+.btn:hover {
+    background: var(--accent);
+}
+
+.credits-list li {
+    margin-bottom: 7px;
+}
+
+.credits-list i {
+    color: var(--accent);
+    margin-right: 5px;
+}
+
+footer {
+    text-align: center;
+    color: #aaa;
+    margin-top: 30px;
+    font-size: 0.97em;
+    padding-bottom: 15px;
+    letter-spacing: 0.01em;
+}
+
+@media (max-width: 900px) {
+    .doc-flex {
+        flex-direction: column;
+    }
+
+    .doc-nav {
+        max-width: 100%;
+        min-width: 0;
+        border-right: none;
+        border-bottom: 2px solid var(--border);
+        flex-direction: row;
+        padding: 0;
+        position: static;
+    }
+
+    .doc-brand {
+        display: none;
+    }
+
+    .nav-tabs-vert {
+        flex-direction: row;
+        width: 100vw;
+        gap: 0;
+    }
+
+    .tab-link,
+    .tab-link.active {
+        padding: 15px 10px 15px 16px;
+        border-radius: 0;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+    }
+
+    .tab-link.active,
+    .tab-link:focus {
+        border-bottom: 3px solid var(--accent);
+        border-left: none;
+    }
+}
+
+@media (max-width: 600px) {
+    section.section {
+        padding: 25px 4vw 18px 4vw;
+        min-height: 300px;
+    }
+
+    .tab-link {
+        font-size: 0.97em;
+    }
+}

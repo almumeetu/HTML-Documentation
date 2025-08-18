@@ -13,359 +13,7 @@
     <link href="https://fonts.googleapis.com/css?family=Montserrat:700,500,400|Roboto:400,500&display=swap"
         rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #002366;
-            --accent: #ff5a3c;
-            --bg: #f4f6fa;
-            --nav-bg: #f7fafb;
-            --heading: #ff5a3c;
-            --border: #e6e9ee;
-            --shadow: 0 8px 32px 0 rgba(36, 83, 85, 0.08);
-            --radius: 15px;
-            --nav-width: 245px;
-        }
-
-        html,
-        body {
-            height: 100%;
-            margin: 0;
-            padding: 0;
-            background: var(--bg);
-            color: #222;
-            font-family: 'Roboto', Arial, sans-serif;
-            overflow-x: hidden;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            min-height: 100vh;
-            height: 100vh;
-            margin: 0;
-        }
-
-        .doc-flex {
-            display: flex;
-            height: 100vh;
-            width: 100vw;
-            min-width: 0;
-        }
-
-        .doc-nav {
-            width: var(--nav-width);
-            min-width: var(--nav-width);
-            background: var(--nav-bg);
-            border-right: 2px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            padding-top: 38px;
-            overflow-y: auto;
-            position: relative;
-            box-shadow: 2px 0 14px #0023660a;
-            max-width: 325px;
-            width: 100%;
-        }
-
-        .doc-brand {
-            width: 100%;
-            padding-left: 32px;
-            margin-bottom: 42px;
-        }
-
-        .doc-brand h1 {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-family: 'Montserrat', Arial, sans-serif;
-            font-size: 1.5em;
-            color: var(--primary);
-            font-weight: 800;
-            letter-spacing: 0.04em;
-            margin: 0 0 7px 0;
-        }
-
-        .doc-badges {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 5px;
-        }
-
-        .doc-badge {
-            background: #002366;
-            color: #fff;
-            border-radius: 4px;
-            font-size: 14px;
-            padding: 5px 13px 5px 13px;
-            font-family: 'Montserrat', Arial, sans-serif;
-            letter-spacing: 0.01em;
-            font-weight: 600;
-            box-shadow: 0 2px 6px #d2cfcf21;
-        }
-
-        .doc-version {
-            color: #00236699;
-            font-size: 0.96em;
-            margin-top: 2px;
-            letter-spacing: 0.02em;
-        }
-
-        .nav-tabs-vert {
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-            gap: 2px;
-        }
-
-        .tab-link {
-            width: 100%;
-            text-align: left;
-            padding: 14px 0 14px 38px;
-            font-family: 'Montserrat', Arial, sans-serif;
-            font-size: 1.05em;
-            font-weight: 600;
-            color: var(--primary);
-            background: none;
-            border: none;
-            cursor: pointer;
-            outline: none;
-            transition: background 0.17s, color 0.17s, border 0.2s;
-            border-left: 4px solid transparent;
-            letter-spacing: 0.01em;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border-radius: 0 22px 22px 0;
-            margin-right: 12px;
-            position: relative;
-            user-select: none;
-            text-decoration: none;
-        }
-
-        .tab-link.active,
-        .tab-link:focus {
-            background: #fff;
-            color: var(--accent);
-            border-left: 4px solid var(--accent);
-            font-weight: 800;
-            z-index: 2;
-            box-shadow: 1px 2px 12px #0023660a;
-        }
-
-        .tab-link i {
-            font-size: 1.22em;
-            color: var(--accent);
-        }
-
-        .doc-content {
-            flex: 1;
-            min-width: 0;
-            width: 100vw;
-            height: 100vh;
-            overflow-x: auto;
-            overflow-y: auto;
-            background: #fff;
-            position: relative;
-        }
-
-        section.section {
-            width: 100%;
-            min-width: 0;
-            padding: 60px 6vw 36px 6vw;
-            animation: tabfade .2s;
-            box-sizing: border-box;
-            overflow-x: auto;
-            scroll-margin-top: 38px;
-        }
-
-        @keyframes tabfade {
-            from {
-                opacity: 0;
-                transform: translateY(18px);
-            }
-
-            to {
-                opacity: 1;
-                transform: none;
-            }
-        }
-
-        h2 {
-            color: var(--primary);
-            font-family: 'Montserrat', Arial, sans-serif;
-            font-size: 1.55em;
-            margin-bottom: 16px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 10px;
-            letter-spacing: 0.02em;
-            font-weight: 700;
-        }
-
-        h3 {
-            font-size: 1.19em;
-            color: var(--heading);
-            margin-top: 35px;
-            margin-bottom: 10px;
-            font-family: 'Montserrat', Arial, sans-serif;
-        }
-
-        ul,
-        ol {
-            margin-left: 1.3em;
-        }
-
-        code,
-        pre {
-            background: #f8fafd;
-            border-radius: 5px;
-        }
-
-        pre {
-            padding: 13px 17px;
-            border: 1px solid #e7e7e7;
-            overflow-x: auto;
-        }
-
-        .file-tree {
-            font-family: monospace;
-            background: #f8fafd;
-            border: 1px solid var(--border);
-            padding: 17px;
-            border-radius: 7px;
-            color: #347d54;
-            margin-bottom: 20px;
-            font-size: 1.04em;
-            white-space: pre;
-            overflow-x: auto;
-        }
-
-        .alert,
-        .support,
-        .tip {
-            padding: 13px 20px;
-            border-radius: 6px;
-            margin: 18px 0;
-            font-size: 1em;
-            display: flex;
-            align-items: flex-start;
-        }
-
-        .alert {
-            background: #fff7e6;
-            color: #b05d19;
-            border-left: 5px solid var(--accent);
-        }
-
-        .tip {
-            background: #ff593c07;
-            color: #15251d;
-            border-left: 5px solid #FF5A3C;
-        }
-
-        .support {
-            background: #ff593c07;
-            color: #15251d;
-            border-left: 5px solid #FF5A3C;
-            flex-direction: column;
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .btn {
-            display: inline-block;
-            background: var(--primary);
-            color: #fff;
-            border-radius: 6px;
-            padding: 9px 24px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: background 0.17s;
-            margin-top: 20px;
-            font-family: 'Montserrat', Arial, sans-serif;
-            letter-spacing: 0.01em;
-            font-size: 1.1em;
-        }
-
-        .btn:hover {
-            background: var(--accent);
-        }
-
-        .credits-list li {
-            margin-bottom: 7px;
-        }
-
-        .credits-list i {
-            color: var(--accent);
-            margin-right: 5px;
-        }
-
-        footer {
-            text-align: center;
-            color: #aaa;
-            margin-top: 30px;
-            font-size: 0.97em;
-            padding-bottom: 15px;
-            letter-spacing: 0.01em;
-        }
-
-        @media (max-width: 900px) {
-            .doc-flex {
-                flex-direction: column;
-            }
-
-            .doc-nav {
-                max-width: 100%;
-                min-width: 0;
-                border-right: none;
-                border-bottom: 2px solid var(--border);
-                flex-direction: row;
-                padding: 0;
-                position: static;
-            }
-
-            .doc-brand {
-                display: none;
-            }
-
-            .nav-tabs-vert {
-                flex-direction: row;
-                width: 100vw;
-                gap: 0;
-            }
-
-            .tab-link,
-            .tab-link.active {
-                padding: 15px 10px 15px 16px;
-                border-radius: 0;
-                border-left: none;
-                border-bottom: 3px solid transparent;
-            }
-
-            .tab-link.active,
-            .tab-link:focus {
-                border-bottom: 3px solid var(--accent);
-                border-left: none;
-            }
-        }
-
-        @media (max-width: 600px) {
-            section.section {
-                padding: 25px 4vw 18px 4vw;
-                min-height: 300px;
-            }
-
-            .tab-link {
-                font-size: 0.97em;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="assets/style.css">
 </head>
 
 <body>
@@ -694,23 +342,32 @@ $line-height: (
                 <div class="tip" style="margin-bottom:18px; line-height:1.6;">
                     <i class="ri-shield-check-line" style="margin-right:10px"></i>
                     <div>
-                        <b>ThemeForest Standard License:</b> Your purchase includes a <b>single end product</b> for yourself or a client. If you want to use this template for multiple projects, you must purchase an additional license for each.
+                        <b>ThemeForest Standard License:</b> Your purchase includes a <b>single end product</b> for
+                        yourself or a client. If you want to use this template for multiple projects, you must purchase
+                        an additional license for each.
                     </div>
                 </div>
                 <ul style="margin-bottom:20px; line-height:1.7;">
-                    <li><b>Allowed:</b> Use for 1 website (personal or client), customize any code, use for commercial projects.</li>
-                    <li><b>Not Allowed:</b> Resell, redistribute, or share the template as-is or modified. Free or paid distribution is strictly prohibited.</li>
+                    <li><b>Allowed:</b> Use for 1 website (personal or client), customize any code, use for commercial
+                        projects.</li>
+                    <li><b>Not Allowed:</b> Resell, redistribute, or share the template as-is or modified. Free or paid
+                        distribution is strictly prohibited.</li>
                 </ul>
                 <h3 style="margin-bottom:8px; color:var(--primary);">Third-Party Plugins & Images</h3>
                 <ul style="line-height:1.7;">
                     <li>
-                        <b>Plugins:</b> All JS/CSS libraries (e.g. Swiper, Select2, Bootstrap, Remixicon) are open-source and included under their respective licenses for use <b>within this template only</b>.
+                        <b>Plugins:</b> All JS/CSS libraries (e.g. Swiper, Select2, Bootstrap, Remixicon) are
+                        open-source and included under their respective licenses for use <b>within this template
+                            only</b>.
                     </li>
                     <li>
-                        <b>Images:</b> Images from <a href="https://unsplash.com/">Unsplash</a> and <a href="https://pexels.com/">Pexels</a> are free for personal/commercial use but <b>should be replaced</b> for your own project. Stock images are for demo only.
+                        <b>Images:</b> Images from <a href="https://unsplash.com/">Unsplash</a> and <a
+                            href="https://pexels.com/">Pexels</a> are free for personal/commercial use but <b>should be
+                            replaced</b> for your own project. Stock images are for demo only.
                     </li>
                     <li>
-                        <b>Fonts:</b> Google Fonts are used under the <a href="https://fonts.google.com/about">Open Font License</a>.
+                        <b>Fonts:</b> Google Fonts are used under the <a href="https://fonts.google.com/about">Open Font
+                            License</a>.
                     </li>
                 </ul>
                 <div class="alert" style="margin-top:18px; line-height:1.6;">
@@ -722,15 +379,21 @@ $line-height: (
             <section id="faq" class="section" style="line-height:1.7; gap: 0;">
                 <h2 style="margin-bottom:20px;">Known Issues & Troubleshooting</h2>
                 <ul style="margin-bottom:20px; line-height:1.7;">
-                    <li><b>SCSS Not Compiling:</b> Ensure you have installed Node.js and SASS globally, or use the VS Code Live Sass Compiler extension.</li>
-                    <li><b>Fonts Not Displaying:</b> Check your internet connection for Google Fonts or download fonts locally if using offline.</li>
-                    <li><b>Broken Layout on Mobile:</b> Make sure you haven't removed any Bootstrap responsive classes or meta viewport tag.</li>
-                    <li><b>JS Effects Not Working:</b> Confirm all JS files are properly linked and there are no console errors in your browser's DevTools.</li>
-                    <li><b>Image Paths Broken:</b> All paths are relative to the HTML file. Double-check your folder structure and image paths.</li>
+                    <li><b>SCSS Not Compiling:</b> Ensure you have installed Node.js and SASS globally, or use the VS
+                        Code Live Sass Compiler extension.</li>
+                    <li><b>Fonts Not Displaying:</b> Check your internet connection for Google Fonts or download fonts
+                        locally if using offline.</li>
+                    <li><b>Broken Layout on Mobile:</b> Make sure you haven't removed any Bootstrap responsive classes
+                        or meta viewport tag.</li>
+                    <li><b>JS Effects Not Working:</b> Confirm all JS files are properly linked and there are no console
+                        errors in your browser's DevTools.</li>
+                    <li><b>Image Paths Broken:</b> All paths are relative to the HTML file. Double-check your folder
+                        structure and image paths.</li>
                 </ul>
                 <div class="alert" style="line-height:1.6;">
                     <i class="ri-error-warning-line" style="margin-right:10px"></i>
-                    Still facing issues? Contact <a href="mailto:support@nobothemes.com">support@nobothemes.com</a> with your purchase code and a screenshot.
+                    Still facing issues? Contact <a href="mailto:support@nobothemes.com">support@nobothemes.com</a> with
+                    your purchase code and a screenshot.
                 </div>
             </section>
 
@@ -741,7 +404,8 @@ $line-height: (
                 <ol style="margin-bottom:18px; line-height:1.7;">
                     <li>Open <code>assets/scss/utils/colors.scss</code>.</li>
                     <li>Find and update the <b>primary</b> color variable like this:<br>
-                        <pre style="background:#f8fafd; padding:10px 12px; border-radius:5px; border:1px solid #e7e7e7; margin:10px 0;">
+                        <pre
+                            style="background:#f8fafd; padding:10px 12px; border-radius:5px; border:1px solid #e7e7e7; margin:10px 0;">
 $st-theme-primary: #ff5a3c; // Old
 $st-theme-primary: #1b7f6e; // New (your brand color)
                         </pre>
@@ -751,11 +415,14 @@ $st-theme-primary: #1b7f6e; // New (your brand color)
 
                 <h3 style="color:var(--primary); margin-bottom:12px;">Add a New Section to Home</h3>
                 <ol style="margin-bottom:18px; line-height:1.7;">
-                    <li>Copy a section block from <code>index.html</code> (e.g. <code>&lt;section class="features"&gt;...&lt;/section&gt;</code>).</li>
+                    <li>Copy a section block from <code>index.html</code> (e.g.
+                        <code>&lt;section class="features"&gt;...&lt;/section&gt;</code>).
+                    </li>
                     <li>Edit the content and classes as needed.</li>
                     <li>Add custom styles in <code>assets/scss/pages/_home.scss</code>:</li>
                 </ol>
-                <pre style="background:#f8fafd; padding:10px 12px; border-radius:5px; border:1px solid #e7e7e7; margin-bottom:18px;">
+                <pre
+                    style="background:#f8fafd; padding:10px 12px; border-radius:5px; border:1px solid #e7e7e7; margin-bottom:18px;">
 .my-custom-section {
     background: #f9fafc;
     padding: 70px 0;
@@ -766,11 +433,13 @@ $st-theme-primary: #1b7f6e; // New (your brand color)
 }
                 </pre>
 
-                <h3 style="color:var(--primary); margin-bottom:12px;">How to Use Variables & Breakpoints (SCSS Example)</h3>
+                <h3 style="color:var(--primary); margin-bottom:12px;">How to Use Variables & Breakpoints (SCSS Example)
+                </h3>
                 <ol style="margin-bottom:18px; line-height:1.7;">
                     <li>Use SCSS variables for colors, spacing, font-size, etc. Example:</li>
                 </ol>
-                <pre style="background:#f8fafd; padding:10px 12px; border-radius:5px; border:1px solid #e7e7e7; margin-bottom:18px;">
+                <pre
+                    style="background:#f8fafd; padding:10px 12px; border-radius:5px; border:1px solid #e7e7e7; margin-bottom:18px;">
 .form-heading {
     h4 {
         color: var(--st-theme-secondary);
@@ -785,24 +454,34 @@ $st-theme-primary: #1b7f6e; // New (your brand color)
 }
                 </pre>
                 <ol style="margin-bottom:0; line-height:1.7;">
-                    <li>Save and recompile SCSS. This is the ThemeForest standard way: variables for all color/spacing, and breakpoints for responsive tweaks.</li>
+                    <li>Save and recompile SCSS. This is the ThemeForest standard way: variables for all color/spacing,
+                        and breakpoints for responsive tweaks.</li>
                 </ol>
             </section>
 
             <section id="performance" class="section" style="line-height:1.7; gap: 0;">
                 <h2 style="margin-bottom:20px;">Performance Tips</h2>
                 <ul style="line-height:1.7;">
-                    <li><b>Image Optimization:</b> Compress images using <a href="https://tinypng.com/">TinyPNG</a> or <a href="https://squoosh.app/">Squoosh</a> before uploading. Use WebP for best results.</li>
-                    <li><b>Minify CSS/JS:</b> The template comes with minified CSS and JS. For custom edits, always minify your files before deploying.</li>
-                    <li><b>Lazy Load Images:</b> Use <code>loading="lazy"</code> on <code>&lt;img&gt;</code> tags for below-the-fold images.</li>
-                    <li><b>Reduce Unused CSS/JS:</b> Remove unused plugins and CSS from your final build for faster load times.</li>
-                    <li><b>Test with Lighthouse:</b> Use Chrome DevTools ➔ Lighthouse to check performance, accessibility, and SEO. Aim for 90+ scores.</li>
-                    <li><b>Use CDN for Libraries:</b> Load jQuery, Bootstrap, and icons from CDN for faster delivery (<code>jsdelivr</code>, <code>cdnjs</code>).</li>
+                    <li><b>Image Optimization:</b> Compress images using <a href="https://tinypng.com/">TinyPNG</a> or
+                        <a href="https://squoosh.app/">Squoosh</a> before uploading. Use WebP for best results.
+                    </li>
+                    <li><b>Minify CSS/JS:</b> The template comes with minified CSS and JS. For custom edits, always
+                        minify your files before deploying.</li>
+                    <li><b>Lazy Load Images:</b> Use <code>loading="lazy"</code> on <code>&lt;img&gt;</code> tags for
+                        below-the-fold images.</li>
+                    <li><b>Reduce Unused CSS/JS:</b> Remove unused plugins and CSS from your final build for faster load
+                        times.</li>
+                    <li><b>Test with Lighthouse:</b> Use Chrome DevTools ➔ Lighthouse to check performance,
+                        accessibility, and SEO. Aim for 90+ scores.</li>
+                    <li><b>Use CDN for Libraries:</b> Load jQuery, Bootstrap, and icons from CDN for faster delivery
+                        (<code>jsdelivr</code>, <code>cdnjs</code>).</li>
                     <li><b>Enable GZIP/Brotli:</b> Ensure your server enables compression for assets.</li>
                 </ul>
-                <div class="tip" style="background:#f3fbf7; border-left:5px solid #23c17c; color:#258f5d; line-height:1.7;">
+                <div class="tip"
+                    style="background:#f3fbf7; border-left:5px solid #23c17c; color:#258f5d; line-height:1.7;">
                     <i class="ri-bar-chart-2-line" style="margin-right:8px"></i>
-                    <b>Pro Tip:</b> For best performance, use a fast host and always test your live site on <a href="https://pagespeed.web.dev/" target="_blank">PageSpeed Insights</a>.
+                    <b>Pro Tip:</b> For best performance, use a fast host and always test your live site on <a
+                        href="https://pagespeed.web.dev/" target="_blank">PageSpeed Insights</a>.
                 </div>
             </section>
             <section id="support" class="section">
@@ -841,46 +520,8 @@ $st-theme-primary: #1b7f6e; // New (your brand color)
             </footer>
         </main>
     </div>
-    <script>
-        // ScrollSpy: highlight nav item on scroll
-        document.addEventListener("DOMContentLoaded", function () {
-            const navLinks = document.querySelectorAll('.tab-link');
-            const sections = Array.from(document.querySelectorAll('.section'));
-            let ticking = false;
-            function onScroll() {
-                if (ticking) return;
-                window.requestAnimationFrame(() => {
-                    let scrollPos = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop;
-                    let offset = 100;
-                    let currentId = sections[0].id;
-                    for (let section of sections) {
-                        if (section.offsetTop - offset <= scrollPos) {
-                            currentId = section.id;
-                        }
-                    }
-                    navLinks.forEach(link => {
-                        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
-                    });
-                    ticking = false;
-                });
-                ticking = true;
-            }
-            // Click: smooth scroll and update nav
-            navLinks.forEach(link => {
-                link.addEventListener('click', function (e) {
-                    const targetId = this.getAttribute('href').replace('#', '');
-                    const target = document.getElementById(targetId);
-                    if (target) {
-                        e.preventDefault();
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        // For mobile, close nav if needed (optional)
-                    }
-                });
-            });
-            window.addEventListener('scroll', onScroll);
-            onScroll();
-        });
-    </script>
+    
+    <script src="assets/main.js"></script>
 </body>
 
 </html>
