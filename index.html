@@ -11,11 +11,11 @@
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
     <style>
         :root {
-            --primary: #1b7f6e;
+            --primary: #002366;
             --accent: #ff5a3c;
             --bg: #f4f6fa;
             --nav-bg: #f7fafb;
-            --heading: #163d32;
+            --heading: #ff5a3c;
             --border: #e6e9ee;
             --shadow: 0 8px 32px 0 rgba(36, 83, 85, 0.08);
             --radius: 15px;
@@ -31,6 +31,7 @@
             color: #222;
             font-family: 'Roboto', Arial, sans-serif;
             overflow-x: hidden;
+            scroll-behavior: smooth;
         }
 
         body {
@@ -57,7 +58,7 @@
             padding-top: 38px;
             overflow-y: auto;
             position: relative;
-            box-shadow: 2px 0 14px #1b7f6e0a;
+            box-shadow: 2px 0 14px #0023660a;
             max-width: 325px;
             width: 100%;
         }
@@ -99,7 +100,7 @@
         }
 
         .doc-version {
-            color: #1b7f6e99;
+            color: #00236699;
             font-size: 0.96em;
             margin-top: 2px;
             letter-spacing: 0.02em;
@@ -134,6 +135,7 @@
             margin-right: 12px;
             position: relative;
             user-select: none;
+            text-decoration: none;
         }
 
         .tab-link.active,
@@ -143,7 +145,7 @@
             border-left: 4px solid var(--accent);
             font-weight: 800;
             z-index: 2;
-            box-shadow: 1px 2px 12px #1b7f6e0a;
+            box-shadow: 1px 2px 12px #0023660a;
         }
 
         .tab-link i {
@@ -159,21 +161,17 @@
             overflow-x: auto;
             overflow-y: auto;
             background: #fff;
+            position: relative;
         }
 
-        .tab-content {
-            display: none;
+        section.section {
             width: 100%;
             min-width: 0;
             padding: 60px 6vw 36px 6vw;
             animation: tabfade .2s;
-            min-height: 100vh;
             box-sizing: border-box;
             overflow-x: auto;
-        }
-
-        .tab-content.active {
-            display: block;
+            scroll-margin-top: 38px;
         }
 
         @keyframes tabfade {
@@ -255,15 +253,15 @@
         }
 
         .tip {
-            background: #f3fbf7;
-            color: #258f5d;
-            border-left: 5px solid #23c17c;
+            background: #ff593c07;
+            color: #15251d;
+            border-left: 5px solid #FF5A3C;
         }
 
         .support {
-            background: #eafaf3;
-            color: #10634c;
-            border-left: 5px solid #38e2b4;
+            background: #ff593c07;
+            color: #15251d;
+            border-left: 5px solid #FF5A3C;
             flex-direction: column;
         }
 
@@ -319,12 +317,13 @@
             }
 
             .doc-nav {
-                width: 100vw;
+                max-width: 100%;
                 min-width: 0;
                 border-right: none;
                 border-bottom: 2px solid var(--border);
                 flex-direction: row;
                 padding: 0;
+                position: static;
             }
 
             .doc-brand {
@@ -353,7 +352,7 @@
         }
 
         @media (max-width: 600px) {
-            .tab-content {
+            section.section {
                 padding: 25px 4vw 18px 4vw;
                 min-height: 300px;
             }
@@ -369,7 +368,7 @@
     <div class="doc-flex">
         <nav class="doc-nav">
             <div class="doc-brand">
-                <h1><i class="ri-building-4-fill"></i> Briknova</h1>
+                <h1><a href="#"><img src="logo-black.png" alt="logo" style="max-width: 140px;"></a></h1>
                 <div class="doc-badges">
                     <span class="doc-badge">HTML5</span>
                     <span class="doc-badge">SASS</span>
@@ -378,127 +377,172 @@
                 <div class="doc-version">v1.0.0 &nbsp;&bull;&nbsp; 2025</div>
             </div>
             <div class="nav-tabs-vert" role="tablist">
-                <button class="tab-link active" onclick="openTab(event, 'tab-intro')" role="tab"><i
-                        class="ri-information-line"></i>Intro</button>
-                <button class="tab-link" onclick="openTab(event, 'tab-structure')" role="tab"><i
-                        class="ri-folder-3-line"></i>Structure</button>
-                <button class="tab-link" onclick="openTab(event, 'tab-install')" role="tab"><i
-                        class="ri-download-2-line"></i>Install</button>
-                <button class="tab-link" onclick="openTab(event, 'tab-sass')" role="tab"><i
-                        class="ri-braces-line"></i>SASS</button>
-                <button class="tab-link" onclick="openTab(event, 'tab-custom')" role="tab"><i
-                        class="ri-tools-line"></i>Customize</button>
-                <button class="tab-link" onclick="openTab(event, 'tab-support')" role="tab"><i
-                        class="ri-customer-service-2-line"></i>Support</button>
-                <button class="tab-link" onclick="openTab(event, 'tab-credits')" role="tab"><i
-                        class="ri-star-smile-line"></i>Credits</button>
+                <a class="tab-link active" href="#intro" role="tab"><i class="ri-information-line"></i>Intro</a>
+                <a class="tab-link" href="#install" role="tab"><i class="ri-download-2-line"></i>Install</a>
+                <a class="tab-link" href="#sass" role="tab"><i class="ri-braces-line"></i>SASS & Customization</a>
+                <a class="tab-link" href="#support" role="tab"><i class="ri-customer-service-2-line"></i>Support</a>
+                <a class="tab-link" href="#credits" role="tab"><i class="ri-star-smile-line"></i>Credits</a>
             </div>
         </nav>
         <main class="doc-content">
-            <!-- Intro -->
-            <div id="tab-intro" class="tab-content active">
+            <section id="intro" class="section">
+                <a href="#"><img src="logo-black.png" alt="logo" style="max-width: 140px;"></a>
                 <h2>Welcome & Overview</h2>
                 <p>
                     <b>Thank you for choosing <span style="color:var(--accent)">Briknova</span>!</b><br>
-                    This documentation will guide you through setup, customization, and best practices for a
-                    professional and smooth experience.
+                    This documentation will guide you through installation, setup, customization, and best practices
+                    to ensure a smooth and professional experience.
                 </p>
-                <div class="tip"><i class="ri-lightbulb-flash-line" style="margin-right:10px"></i>
+
+                <div class="tip">
+                    <i class="ri-lightbulb-flash-line" style="margin-right:10px"></i>
                     <div>
                         <b>Modern Features:</b>
                         <ul>
-                            <li>Responsive, retina-ready, and optimized for all devices</li>
-                            <li>Built with SASS, Bootstrap 5, and modular code</li>
-                            <li>Clean, commented markup for easy editing and extension</li>
-                            <li>Includes premium plugins and components</li>
+                            <li>Fully Responsive, Retina-ready, and SEO Optimized</li>
+                            <li>Built with <b>SASS</b>, <b>Bootstrap 5</b>, and modular clean code</li>
+                            <li>Clean, well-commented markup for easy editing</li>
+                            <li>Includes premium plugins and UI components</li>
+                            <li>Cross-browser tested (Chrome, Firefox, Safari, Edge)</li>
+                            <li>W3C validated HTML5 & CSS3 code</li>
                         </ul>
                     </div>
                 </div>
-                <p>
-                    <b>Quick Help?</b> Use the <a href="#" onclick="openTabById('tab-support')">Support</a> tab.
-                </p>
-            </div>
-            <!-- Structure -->
-            <div id="tab-structure" class="tab-content">
-                <h2>Folder Structure</h2>
-                <div class="file-tree">
-                    html/
-                    ├── assets/
-                    │ ├── css/
-                    │ ├── fonts/
-                    │ ├── img/
-                    │ ├── js/
-                    │ └── scss/
-                    │ ├── components/
-                    │ ├── pages/
-                    │ ├── utils/
-                    │ ├── main.css
-                    │ ├── main.css.map
-                    │ └── main.scss
-                    ├── 404.html
-                    ├── about-us.html
-                    ├── assets.zip
-                    ├── awards.html
-                    ├── blog-details.html
-                    ├── blog.html
-                    ├── career-details.html
-                    ├── careers.html
-                    ├── contact-us.html
-                    ├── faq.html
-                    ├── index-2.html
-                    ├── index.html
-                    ├── project-details.html
-                    ├── projects.html
-                    ├── service-details.html
-                    ├── services.html
-                    ├── team-details.html
-                    ├── team.html
-                    └── testimonial.html
+
+                <div class="tip">
+                    <i class="ri-tools-line" style="margin-right:10px"></i>
+                    <div>
+                        <b>Requirements:</b>
+                        <ul>
+                            <li>Code Editor: <b>VS Code</b> / Sublime Text recommended</li>
+                            <li>Browser: Latest version of Chrome, Firefox, Safari, or Edge</li>
+                            <li>Basic knowledge of HTML, CSS, and JS</li>
+                            <li>Node.js & Gulp (for advanced build processes)</li>
+                            <li>VS Code Extension: <b>Live Sass Compiler</b> (easy SCSS → CSS)</li>
+                        </ul>
+                    </div>
                 </div>
-                <ul>
-                    <li>Edit <code>assets/scss/</code> for all style customizations.</li>
-                    <li>All HTML files are at root for each section/page. Images live in <code>assets/img/</code>.</li>
-                    <li>JS is modular, with vendor scripts separated in <code>assets/js/</code>.</li>
-                </ul>
-            </div>
-            <!-- Install -->
-            <div id="tab-install" class="tab-content">
-                <h2>Installation & Getting Started</h2>
-                <ol>
-                    <li>Unzip the downloaded package from ThemeForest.</li>
-                    <li>Upload the template files to your web server (FTP/hosting panel).</li>
-                    <li>
+
+                <div class="tip">
+                    <i class="ri-folder-2-line" style="margin-right:10px"></i>
+                    <div>
+                        <b>Folder Structure:</b>
+                        <pre>
+html/
+├── assets/
+│   ├── css/
+│   ├── fonts/
+│   ├── img/
+│   ├── js/
+│   └── scss/
+│       ├── components/
+│       ├── pages/
+│       ├── utils/
+│       ├── main.css
+│       ├── main.css.map
+│       └── main.scss
+├── 404.html
+├── about-us.html
+├── awards.html
+├── blog.html
+├── blog-details.html
+├── career-details.html
+├── careers.html
+├── contact-us.html
+├── faq.html
+├── index.html
+├── index-2.html
+├── project-details.html
+├── projects.html
+├── service-details.html
+├── services.html
+├── team.html
+├── team-details.html
+└── testimonial.html
+                        </pre>
+                        <ul>
+                            <li>Edit <code>assets/scss/</code> for all style customizations.</li>
+                            <li>All HTML files are at root for each section/page. Images live in
+                                <code>assets/img/</code>.
+                            </li>
+                            <li>JS is modular, with vendor scripts separated in <code>assets/js/</code>.</li>
+                        </ul>
+                        <ul>
+                            <li><b>assets/scss/</b> – SASS source files</li>
+                            <li><b>assets/css/</b> – Compiled CSS files</li>
+                            <li><b>assets/js/</b> – JS scripts (modular + vendor separated)</li>
+                            <li><b>assets/img/</b> – All images</li>
+                            <li><b>html/</b> – Template HTML pages</li>
+                        </ul>
+                    </div>
+                </div>
+
+                </pre>
+
+                <p>
+                    <b>Quick Help?</b> Use the <a href="#support">Support</a> section.<br>
+                    If you like this template, don’t forget to <b>rate us ★★★★★</b> on ThemeForest.
+                </p>
+            </section>
+            <section id="install" class="section" style="padding:40px 6vw; line-height:1.6; background:#fff;">
+                <h2 style="color:#002366; font-family:'Montserrat', sans-serif; font-size:1.8em; margin-bottom:20px;">
+                    Installation & Getting Started</h2>
+
+                <ol style="padding-left:20px; margin-bottom:20px;">
+                    <li style="margin-bottom:12px;">Unzip the downloaded package from ThemeForest.</li>
+                    <li style="margin-bottom:12px;">Upload the template files to your web server (FTP/hosting panel).
+                    </li>
+                    <li style="margin-bottom:12px;">
                         <b>For SASS editing:</b> Install <b>Node.js</b> and <b>SASS</b> globally (<a
-                            href="https://sass-lang.com/install" target="_blank">guide</a>).
-                        <pre>npm install -g sass</pre>
+                            href="https://sass-lang.com/install" target="_blank" style="color:#ff5a3c;">guide</a>).
+                        <pre
+                            style="background:#f8fafd; padding:12px; border-radius:5px; border:1px solid #e7e7e7; overflow-x:auto; margin-top:5px;">npm install -g sass</pre>
                     </li>
-                    <li>
-                        Or use <b>Live Sass Compiler</b> VS Code extension.<br>
-                        <span style="color:#1b7f6e">1. Open <code>main.scss</code> in VS Code.<br>
-                            2. Click "Watch Sass" on the status bar.<br>
-                            3. Your <b>main.css</b> will auto-update on every save.</span>
+                    <li style="margin-bottom:12px;">
+                        Or use <b>Live Sass Compiler</b> VS Code extension:<br>
+                        <span style="color:#002366; display:block; margin-top:5px;">
+                            1. Open <b>VS Code</b>.<br>
+                            2. Go to <b>Extensions</b> (Ctrl+Shift+X).<br>
+                            3. Search for <b>Live Sass Compiler</b> and install it.<br>
+                            4. Open <code>assets/scss/main.scss</code>.<br>
+                            5. Click <b>"Watch Sass"</b> on the VS Code status bar.<br>
+                            6. Your <code>main.css</code> inside <code>assets/css/</code> will auto-update every time
+                            you save.
+                        </span>
                     </li>
-                    <li>
-                        Compile SASS to CSS (CLI example):<br>
-                        <pre>sass assets/scss/main.scss assets/css/main.css --style=compressed</pre>
+                    <li style="margin-bottom:12px;">
+                        Compile SASS to CSS manually (CLI example):<br>
+                        <pre
+                            style="background:#f8fafd; padding:12px; border-radius:5px; border:1px solid #e7e7e7; overflow-x:auto; margin-top:5px;">sass assets/scss/main.scss assets/css/main.css --style=compressed</pre>
                     </li>
-                    <li>Open <code>index.html</code> in your browser and enjoy your premium template!</li>
+                    <li style="margin-bottom:12px;">Open <code>index.html</code> in your browser and enjoy your premium
+                        template!</li>
                 </ol>
-                <div class="alert"><i class="ri-alert-line" style="margin-right:10px"></i>
+
+                <div class="alert"
+                    style="background:#fff7e6; color:#b05d19; border-left:5px solid #ff5a3c; padding:12px 18px; border-radius:6px; display:flex; align-items:center; line-height:1.5;">
+                    <i class="ri-alert-line" style="margin-right:10px;"></i>
                     Never edit <b>assets/css/main.css</b> directly. Always use SASS and recompile.
                 </div>
-            </div>
-            <!-- SASS -->
-            <div id="tab-sass" class="tab-content">
-                <h2>SASS Workflow & Structure</h2>
-                <ul>
-                    <li><b>main.scss</b> - Entry file, imports all partials.</li>
-                    <li><b>components/</b>, <b>pages/</b>, <b>utils/</b> - UI, page, and utility partials for better
-                        organization.</li>
-                    <li>Compile with <code>sass assets/scss/main.scss assets/css/main.css</code> or using Live Sass.
+            </section>
+            <section id="sass" class="section" style="padding:40px 6vw; line-height:1.6; background:#fff;">
+                <h2
+                    style="color:#002366; font-family:'Plus Jakarta Sans', sans-serif; font-size:1.8em; margin-bottom:20px;">
+                    SASS Workflow & Structure
+                </h2>
+
+                <ul style="padding-left:20px; margin-bottom:20px;">
+                    <li style="margin-bottom:10px;"><b>main.scss</b> - Entry file, imports all partials.</li>
+                    <li style="margin-bottom:10px;"><b>components/</b>, <b>pages/</b>, <b>utils/</b> - UI, page, and
+                        utility partials for better organization.</li>
+                    <li style="margin-bottom:10px;">Compile with
+                        <code>sass assets/scss/main.scss assets/css/main.css</code> or using Live Sass Compiler
+                        extension.
                     </li>
                 </ul>
-                <pre>
+
+                <pre
+                    style="background:#f8fafd; padding:12px; border-radius:5px; border:1px solid #e7e7e7; overflow-x:auto; margin-bottom:20px;">
 @import 'utils/variables';
 @import 'utils/mixins';
 @import 'utils/functions';
@@ -516,78 +560,134 @@
 @import 'pages/home';
 @import 'pages/about';
 // ...more
-        </pre>
-                <div class="tip"><i class="ri-checkbox-circle-line" style="margin-right:8px"></i>
-                    <b>All color, typography, spacing and responsive variables are in
-                        <code>utils/root.scss</code>.</b><br>
+  </pre>
+
+                <div class="tip"
+                    style="color:#002366; border-left:5px solid #002366; padding:12px 18px; border-radius:6px; margin-bottom:20px; display:flex; align-items:flex-start; line-height:1.5;">
+                    <i class="ri-checkbox-circle-line" style="margin-right:8px;"></i>
+                    <b>All color, typography, spacing and responsive variables are in <code>utils/root.scss</code>.</b>
                 </div>
-                <h3>Example: <code>utils/root.scss</code></h3>
-                <pre>
-                    $primary: #1b7f6e;
-                    $accent: #ff5a3c;
-                    $dark: #222;
-                    $light: #f7fafb;
 
-                    // Typography
-                    $font-main: 'Roboto', Arial, sans-serif;
-                    $font-heading: 'Montserrat', Arial, sans-serif;
-                    $font-size-base: 16px;
-                    $font-size-lg: 20px;
+                <h3 style="margin-bottom:12px; font-size:1.4em; color:#002366;">Color Variables
+                    (<code>utils/colors.scss</code>)</h3>
+                <pre
+                    style="background:#f8fafd; padding:12px; border-radius:5px; border:1px solid #e7e7e7; overflow-x:auto; margin-bottom:20px;">
+$colors: (
+  common: (
+    white: #ffffff,
+    gray: #444444,
+    black: #08090B,
+    light-white: #eeeeee,
+  ),
+  heading: (
+    primary: #08090B,
+  ),
+  grey: (
+    1: #F3FAF5,
+    2: #383838,
+  ),
+  text: (
+    body: #555555,
+  ),
+  form: (
+    text: #545454,
+    placeholder: #6E6E73,
+  ),
+  theme: (
+    primary: #FF5A3C,
+    secondary: #002366,
+  ),
+  border: (
+    1: #A3A3A3,
+    2: #CECECE,
+    3: #E6E6E6,
+  ),
+  bg: (
+    1: #F5F5F5,
+  )
+);
+  </pre>
 
-                    // Spacing
-                    $gutter: 32px;
-                    $section-padding: 70px;
+                <h3 style="margin-bottom:12px; font-size:1.4em; color:#002366;">Typography Variables
+                    (<code>utils/typography.scss</code>)</h3>
+                <pre
+                    style="background:#f8fafd; padding:12px; border-radius:5px; border:1px solid #e7e7e7; overflow-x:auto; margin-bottom:20px;">
+$font-url: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap';
+$font-url2: 'https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap';
 
-                    // Breakpoints
-                    $breakpoint-lg: 1200px;
-                    $breakpoint-md: 992px;
-                    $breakpoint-sm: 768px;
-                    $breakpoint-xs: 575px;
-        </pre>
-                <h3>How to Change Color or Font Globally?</h3>
-                <ol>
-                    <li>Open <code>assets/scss/utils/root.scss</code>.</li>
-                    <li>Change <code>$primary</code>, <code>$accent</code>, <code>$font-main</code> etc.</li>
-                    <li>Save the file. Live Sass Compiler will auto-update <code>main.css</code>.</li>
-                    <li>Done! All template colors and fonts update everywhere.</li>
+$font-family: (
+  ff: (
+    body: "'Roboto', sans-serif",
+    heading: "'Plus Jakarta Sans', sans-serif",
+    p: "'Roboto', sans-serif",
+    menu: "'Plus Jakarta Sans', sans-serif",
+    btn: "'Plus Jakarta Sans', sans-serif",
+  )
+);
+
+$font-scale: (
+  fw: (
+    normal: normal,
+    regular: 400,
+    medium: 500,
+    sbold: 600,
+    bold: 700,
+    heading: 700,
+    ebold: 800,
+    black: 900,
+    btn: 700,
+  )
+);
+
+$font-size: (
+  fz: (
+    body: 18px, p: 18px, p2: 16px, h1: 60px, h2: 48px, h3: 36px, h4: 32px, h5: 28px, h6: 20px, btn: 16px
+  )
+);
+
+$font-size-tab: (
+  fz-tab: (
+    body: 18px, h1: 48px, h2: 40px, h3: 32px, h4: 28px, h5: 24px, h6: 20px
+  )
+);
+
+$font-size-mob: (
+  fz-mob: (
+    body: 16px, p: 16px, h1: 36px, h2: 30px, h3: 26px, h4: 22px, h5: 20px, h6: 18px
+  )
+);
+
+$line-height: (
+  lh: (
+    body: 28px, p: 28px, p2: 24px,
+    h1: 1.2, h2: 68px, h3: 48px, h4: 44px, h5: 40px, h6: 32px, btn: 24px,
+    h1-tab: 1.2, h2-tab: 1.25, h3-tab: 1.25, h4-tab: 1.25, h5-tab: 1.28, h6-tab: 1.3,
+    h1-mob: 1.2, h2-mob: 1.25, h3-mob: 1.25, h4-mob: 1.25, h5-mob: 1.28, h6-mob: 1.3
+  )
+);
+  </pre>
+
+                <h3 style="margin-bottom:12px; font-size:1.4em; color:#002366;">How to Change Colors or Fonts Globally
+                </h3>
+                <ol style="padding-left:20px; margin-bottom:20px;">
+                    <li style="margin-bottom:10px;">Open <code>assets/scss/utils/colors.scss</code> to change colors.
+                    </li>
+                    <li style="margin-bottom:10px;">Open <code>assets/scss/utils/typography.scss</code> to change fonts,
+                        sizes, or line-heights.</li>
+                    <li style="margin-bottom:10px;">Save the file. Live Sass Compiler will auto-update
+                        <code>main.css</code>.
+                    </li>
+                    <li style="margin-bottom:10px;">Done! All template colors, fonts, and typography update everywhere.
+                    </li>
                 </ol>
-            </div>
-            <!-- Customize -->
-            <div id="tab-custom" class="tab-content">
-                <h2>Customization Guide</h2>
-                <ol>
-                    <li>
-                        <b>Colors & Typography:</b> Change root values in <code>utils/_variables.scss</code>:
-                        <pre>$primary: #1b7f6e;<br>$accent: #ff5a3c;<br>$font-main: 'Roboto', Arial, sans-serif;</pre>
-                        <span style="color: #258f5d;">Change these values to instantly update brand color, accent or
-                            font for the whole template.</span>
-                    </li>
-                    <li>
-                        <b>Components:</b> Add or style new UI parts in <code>components/</code> directory.
-                    </li>
-                    <li>
-                        <b>Pages:</b> Use <code>pages/</code> for page-specific styles (e.g. <code>_home.scss</code> for
-                        homepage).
-                    </li>
-                    <li>
-                        <b>Content:</b> Edit HTML in pages like <code>about-us.html</code>, <code>blog.html</code> etc.
-                    </li>
-                    <li>
-                        <b>Images:</b> Replace or add to <code>assets/img/</code>.
-                    </li>
-                </ol>
-                <div class="tip"><i class="ri-refresh-line" style="margin-right:8px"></i>
-                    Always recompile SASS (or let Live Sass auto-compile) after making changes.
-                </div>
-            </div>
-            <!-- Support -->
-            <div id="tab-support" class="tab-content">
+            </section>
+            <section id="support" class="section">
                 <h2>Support & Contact</h2>
                 <div class="support">
                     <b><i class="ri-customer-service-2-fill"></i> Need help?</b>
                     <p>
                         For template support, please contact on ThemeForest or email:<br>
-                        <a href="mailto:support@yourcompany.com">support@yourcompany.com</a>
+                        <a href="mailto:support@nobothemes.com">support@nobothemes.com</a>
                     </p>
                     <p>
                         <b>Response:</b> Within 1 business day (Mon-Fri)<br>
@@ -597,9 +697,8 @@
                 <div class="alert"><i class="ri-error-warning-line" style="margin-right:10px"></i>
                     Please read all documentation tabs before contacting support!
                 </div>
-            </div>
-            <!-- Credits -->
-            <div id="tab-credits" class="tab-content">
+            </section>
+            <section id="credits" class="section">
                 <h2>Credits & Resources</h2>
                 <ul class="credits-list">
                     <li><i class="ri-bootstrap-line"></i>Bootstrap - <a
@@ -611,30 +710,51 @@
                     <li><i class="ri-image-line"></i>Images - <a href="https://unsplash.com/">unsplash.com</a> & <a
                             href="https://pexels.com/">pexels.com</a></li>
                 </ul>
-            </div>
+            </section>
             <footer>
-                &copy; 2025 <b>NoboTheme</b>. All rights reserved.<br>
+                &copy; 2025 <b>Briknova</b>. All rights reserved.<br>
                 Designed for ThemeForest Premium Buyers.
             </footer>
         </main>
     </div>
     <script>
-        function openTab(evt, tabId) {
-            var i, tabcontent = document.getElementsByClassName("tab-content"),
-                tablinks = document.getElementsByClassName("tab-link");
-            for (i = 0; i < tabcontent.length; i++) tabcontent[i].classList.remove("active");
-            for (i = 0; i < tablinks.length; i++) tablinks[i].classList.remove("active");
-            document.getElementById(tabId).classList.add("active");
-            evt.currentTarget.classList.add("active");
-        }
-        function openTabById(tabId) {
-            var tablinks = document.getElementsByClassName('tab-link');
-            for (var i = 0; i < tablinks.length; i++) {
-                if (tablinks[i].getAttribute('onclick').includes(tabId)) {
-                    tablinks[i].click(); return;
+        // ScrollSpy: highlight nav item on scroll
+        document.addEventListener("DOMContentLoaded", function () {
+            const navLinks = document.querySelectorAll('.tab-link');
+            const sections = Array.from(document.querySelectorAll('.section'));
+
+            function onScroll() {
+                let scrollPos = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop;
+                let offset = 100; // adjust based on your header/nav height
+                let currentId = sections[0].id;
+
+                for (let section of sections) {
+                    if (section.offsetTop - offset <= scrollPos) {
+                        currentId = section.id;
+                    }
                 }
+
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+                });
             }
-        }
+
+            // Click: smooth scroll and update nav
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href').replace('#', '');
+                    const target = document.getElementById(targetId);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        // For mobile, close nav if needed (optional)
+                    }
+                });
+            });
+
+            window.addEventListener('scroll', onScroll);
+            onScroll();
+        });
     </script>
 </body>
 
